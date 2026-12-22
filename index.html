@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3a34">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://unpkg.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Ferratas de España</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <h1>Ferratas de España</h1>
+  <input id="buscar" type="search" placeholder="Buscar por nombre o provincia" aria-label="Buscar por nombre o provincia">
+  <div class="filtros">
+    <select id="zona" aria-label="Comunidad autónoma"><option value="">Toda España</option></select>
+    <select id="grado" aria-label="Dificultad"><option value="">Todo grado</option><option>K1</option><option>K2</option><option>K3</option><option>K4</option><option>K5</option><option>K6</option><option value="?">Sin grado</option></select>
+    <select id="ver" aria-label="Qué mostrar"><option value="">Todas</option><option value="fav">Favoritas</option><option value="hecha">Hechas</option><option value="pend">Sin hacer</option><option value="anon">Sin nombre</option></select>
+  </div>
+</header>
+<main>
+  <section id="p-lista">
+    <div class="barra"><span id="cuenta" role="status"></span><button id="cerca" type="button">Cerca de mí</button></div>
+    <ul id="lista"></ul>
+    <div id="mas"></div>
+  </section>
+  <section id="p-mapa" hidden><div id="mapa"></div><button type="button" id="camas" aria-pressed="false">Dónde dormir</button><p id="aviso-camas" role="status" hidden>Acerca el mapa para ver áreas (A) y campings (C)</p><p id="sinmapa" hidden>El mapa necesita internet. Conéctate y vuelve a abrir la app.</p></section>
+</main>
+<nav><button type="button" data-p="lista" aria-pressed="true">Lista</button><button type="button" data-p="mapa" aria-pressed="false">Mapa</button></nav>
+<input type="file" id="archivo" accept=".json,application/json" aria-label="Archivo con mi lista" hidden>
+<dialog id="ficha" aria-labelledby="f-nombre"></dialog>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script src="datos.js"></script>
+<script src="dormir.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

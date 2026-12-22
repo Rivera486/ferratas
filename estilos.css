@@ -1,0 +1,54 @@
+:root { --verde: #1f3a34; --fondo: #f3f1ea; --papel: #fff; --tinta: #1d2522; --suave: #5b6662; --linea: #d9d6ca; --naranja: #b8481a; color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; height: 100dvh; background: var(--fondo); color: var(--tinta); font: 16px/1.4 system-ui, Roboto, sans-serif; }
+button, select, input { font: inherit; color: inherit; min-height: 44px; border: 1px solid var(--linea); border-radius: 8px; background: var(--papel); }
+button { cursor: pointer; padding: 0 14px; }
+:focus-visible { outline: 3px solid var(--naranja); outline-offset: 1px; }
+header { background: var(--verde); padding: calc(10px + env(safe-area-inset-top)) 16px 12px; }
+h1 { color: #fff; font-size: 20px; margin: 0 0 8px; }
+#buscar { width: 100%; padding: 0 12px; }
+.filtros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.filtros select { width: 100%; padding: 0 6px; font-size: 15px; }
+main { flex: 1; min-height: 0; position: relative; }
+#p-lista { height: 100%; overflow-y: auto; padding: 0 16px 24px; }
+.barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; color: var(--suave); font-size: 15px; }
+#lista { list-style: none; margin: 0; padding: 0; }
+#lista button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 0; text-align: left; background: none; border: 0; border-top: 1px solid var(--linea); border-radius: 0; }
+#lista .txt { flex: 1; min-width: 0; }
+#lista b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+#lista small { color: var(--suave); font-size: 14px; }
+.k { flex: none; min-width: 46px; padding: 4px 6px; border-radius: 6px; text-align: center; font-weight: 700; font-size: 14px; color: #fff; }
+.vacio { padding: 24px 0; color: var(--suave); }
+#mas { margin-top: 20px; border-top: 1px solid var(--linea); font-size: 15px; }
+a { color: var(--naranja); }
+#p-mapa, #mapa { height: 100%; }
+#mapa { z-index: 0; }
+#sinmapa { padding: 24px 16px; }
+nav { display: grid; grid-template-columns: 1fr 1fr; background: var(--papel); border-top: 1px solid var(--linea); padding-bottom: env(safe-area-inset-bottom); }
+nav button { min-height: 54px; border: 0; border-radius: 0; background: none; color: var(--suave); }
+nav button[aria-pressed=true] { color: var(--verde); font-weight: 700; box-shadow: inset 0 3px var(--verde); }
+dialog { width: 100%; max-width: 560px; max-height: 85dvh; margin: auto auto 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); border: 0; border-radius: 16px 16px 0 0; color: var(--tinta); background: var(--papel); }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+dialog h2 { margin: 0 0 4px; font-size: 21px; overflow-wrap: anywhere; }
+dialog p { margin: 6px 0; }
+.acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+.acciones > * { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 8px; border: 1px solid var(--linea); border-radius: 8px; text-align: center; text-decoration: none; color: var(--tinta); }
+.acciones .principal { background: var(--verde); color: #fff; }
+.acciones [aria-pressed=true] { background: #e3ece8; border-color: var(--verde); font-weight: 600; }
+.nota { color: var(--suave); font-size: 14px; }
+#cerrar { width: 100%; }
+#cargar { width: 100%; margin: 6px 0 12px; }
+dialog h3 { margin: 18px 0 0; font-size: 18px; }
+.acciones.una { grid-template-columns: 1fr; margin: 8px 0; }
+.camas { list-style: none; margin: 0 0 8px; padding: 0; }
+.camas a { display: block; padding: 10px 0; border-top: 1px solid var(--linea); color: var(--tinta); text-decoration: none; }
+.camas b { display: block; overflow-wrap: anywhere; }
+.camas small { color: var(--suave); font-size: 14px; }
+#camas { position: absolute; top: 10px; right: 10px; z-index: 1; box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
+#camas[aria-pressed=true] { background: var(--verde); color: #fff; }
+#aviso-camas { position: absolute; top: 62px; right: 10px; z-index: 1; max-width: 230px; margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--papel); font-size: 14px; box-shadow: 0 1px 4px rgb(0 0 0 / .3); }
+.cama { display: grid; place-items: center; border: 2px solid #fff; border-radius: 6px; color: #fff; font: 700 14px system-ui, Roboto, sans-serif; }
+.cama.area { background: #1668dc; }
+.cama.camping { background: #4b5d23; }
